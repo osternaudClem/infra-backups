@@ -1,0 +1,16 @@
+servers:
+  - name: hostinger_2
+    apps:
+      - plausible
+
+apps:
+  plausible:
+    type: docker
+    path: /home/cletus/www/plausible-ce
+    databases:
+      - type: postgres
+        service: plausible_db
+        db_name: plausible_db
+      - type: clickhouse
+        service: plausible_events_db
+        db_name: plausible
